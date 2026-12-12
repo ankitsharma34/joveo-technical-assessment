@@ -1,0 +1,12 @@
+# Environment & Secrets
+.env
+
+# Python & uv
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Confidential / Local Scratch
+*.pdf
+scratch/
