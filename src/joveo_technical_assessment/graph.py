@@ -3,7 +3,12 @@ from typing import Literal
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 
-from joveo_technical_assessment.config import settings
+from joveo_technical_assessment.nodes.analyze import (
+    compute_stats_node,
+    extract_batch_skills_node,
+    fan_out_skill_batches,
+    reduce_analysis_node,
+)
 from joveo_technical_assessment.nodes.intake import (
     clarify_node,
     intake_node,
@@ -25,19 +30,6 @@ def route_after_intake(state: ScoutState) -> Literal["clarify", "plan_search"]:
     return "plan_search"
 
 
-def analyze_market_placeholder_node(state: ScoutState) -> dict:
-    """Temporary terminal node for Step 5 verification (replaced by Step 6 analysis)."""
-    postings = state.get("deduped_postings") or []
-    retries = state.get("retry_count", 0)
-    notes = []
-    if len(postings) < settings.min_postings_threshold:
-        notes.append(
-            f"Proceeding with thin evidence ({len(postings)} postings) after {retries} search retries."
-        )
-    notes.append(f"Ready to analyze {len(postings)} deduplicated postings.")
-    return {"run_notes": notes}
-
-
 def build_graph(checkpointer=None):
     """Construct and compile the Talent Market Scout StateGraph."""
     builder = StateGraph(ScoutState)
@@ -49,7 +41,9 @@ def build_graph(checkpointer=None):
     builder.add_node("plan_search", plan_search_node)
     builder.add_node("fetch_postings", fetch_postings_node)
     builder.add_node("broaden_search", broaden_search_node)
-    builder.add_node("analyze_market", analyze_market_placeholder_node)
+    builder.add_node("compute_stats", compute_stats_node)
+    builder.add_node("extract_batch_skills", extract_batch_skills_node)
+    builder.add_node("reduce_analysis", reduce_analysis_node)
 
     # Edges
     builder.add_edge(START, "intake")
@@ -69,11 +63,19 @@ def build_graph(checkpointer=None):
         check_posting_volume,
         {
             "broaden_search": "broaden_search",
-            "analyze_market": "analyze_market",
+            "analyze_market": "compute_stats",
         },
     )
     builder.add_edge("broaden_search", "fetch_postings")
-    builder.add_edge("analyze_market", END)
+
+    # Map-Reduce Analysis via LangGraph Send API
+    builder.add_conditional_edges(
+        "compute_stats",
+        fan_out_skill_batches,
+        ["extract_batch_skills", "reduce_analysis"],
+    )
+    builder.add_edge("extract_batch_skills", "reduce_analysis")
+    builder.add_edge("reduce_analysis", END)
 
     memory = checkpointer or MemorySaver()
     return builder.compile(checkpointer=memory)

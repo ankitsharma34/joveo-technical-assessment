@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     )
 
     llm_provider: Literal["gemini", "openai", "anthropic"] = "gemini"
-    llm_model: str = "gemini-2.5-flash-lite"
+    llm_model: str = "gemini-3.5-flash-lite"
     gemini_api_key: str | None = None
     openai_api_key: str | None = None
     anthropic_api_key: str | None = None

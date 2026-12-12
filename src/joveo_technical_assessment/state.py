@@ -41,6 +41,7 @@ class ScoutState(TypedDict, total=False):
     batch_analyses: Annotated[list[BatchMetrics], operator.add]
     compensation_stats: dict
     demand_stats: dict
+    skill_summary: list[dict]
     market_brief: MarketBrief | None
     brief_markdown: str | None
     run_notes: Annotated[list[str], operator.add]
