@@ -9,6 +9,7 @@ from joveo_technical_assessment.nodes.analyze import (
     fan_out_skill_batches,
     reduce_analysis_node,
 )
+from joveo_technical_assessment.nodes.brief import generate_brief_node
 from joveo_technical_assessment.nodes.intake import (
     clarify_node,
     intake_node,
@@ -44,6 +45,7 @@ def build_graph(checkpointer=None):
     builder.add_node("compute_stats", compute_stats_node)
     builder.add_node("extract_batch_skills", extract_batch_skills_node)
     builder.add_node("reduce_analysis", reduce_analysis_node)
+    builder.add_node("generate_brief", generate_brief_node)
 
     # Edges
     builder.add_edge(START, "intake")
@@ -68,14 +70,15 @@ def build_graph(checkpointer=None):
     )
     builder.add_edge("broaden_search", "fetch_postings")
 
-    # Map-Reduce Analysis via LangGraph Send API
+    # Map-Reduce Analysis via LangGraph Send API -> Brief Generation
     builder.add_conditional_edges(
         "compute_stats",
         fan_out_skill_batches,
         ["extract_batch_skills", "reduce_analysis"],
     )
     builder.add_edge("extract_batch_skills", "reduce_analysis")
-    builder.add_edge("reduce_analysis", END)
+    builder.add_edge("reduce_analysis", "generate_brief")
+    builder.add_edge("generate_brief", END)
 
     memory = checkpointer or MemorySaver()
     return builder.compile(checkpointer=memory)
