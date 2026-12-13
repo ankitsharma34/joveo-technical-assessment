@@ -1,59 +1,59 @@
 {
   "role": "Backend Software Engineer",
   "location": "Austin, Texas",
-  "summary": "The market for Senior Backend Software Engineers in Austin, Texas shows strong demand with 52 active postings, backed by a 100% salary disclosure rate. Compensation aligns around a competitive P25-P75 band of USD 126,806 to USD 188,295 per year, with core technical requirements emphasizing Java, Ruby, and cloud technologies like GCP.",
+  "summary": "Demand for Senior Backend Software Engineers in Austin, Texas is active with 139 total deduped postings and 41 added in the last 7 days. The market features 100% pay transparency with an annual P25-P75 salary range of USD 112,185 to USD 176,102. Core technical requirements center heavily on Python, Java, and emerging AI competencies.",
   "insights": [
     {
-      "claim": "Strong market activity with 52 total deduped postings in the last 30 days, including 23 posted in the last 7 days.",
+      "claim": "Strong ongoing market demand with 139 total postings and 41 postings added in the last 7 days.",
       "confidence": "High",
-      "evidence_count": 52,
-      "rationale": "High confidence assigned due to a robust sample size exceeding 30 postings capturing recent market momentum."
+      "evidence_count": 139,
+      "rationale": "High confidence applies due to the robust sample size exceeding 30 postings."
     },
     {
-      "claim": "Top hiring employers in this market include Elastic, Emerson, Oracle Corporation, Charles Schwab, and IBM.",
-      "confidence": "Medium",
-      "evidence_count": 15,
-      "rationale": "High confidence based on clear identification of enterprise employers actively leading recruitment volume."
-    },
-    {
-      "claim": "Full pay transparency exists in the analyzed dataset, showing a median salary of USD 159,223 with a P25 of USD 126,806 and P75 of USD 188,295.",
+      "claim": "Top hiring employers include Elastic (12 openings), Coinbase (9 openings), and Base Power Company (6 openings).",
       "confidence": "High",
-      "evidence_count": 52,
-      "rationale": "High confidence given the 100% salary disclosure rate across all 52 analyzed postings."
+      "evidence_count": 37,
+      "rationale": "High confidence is assigned because the aggregate evidence count across these top employers exceeds 30 postings."
     },
     {
-      "claim": "Java, Ruby on Rails, Ruby, GCP, and Software Engineering are among the top required technical skills.",
-      "confidence": "Medium",
-      "evidence_count": 52,
-      "rationale": "Medium confidence as individual skill frequencies reflect a fragmented technology stack across postings despite the strong overall sample size."
+      "claim": "Salary disclosure is fully transparent at 100% with a median annual salary of USD 142,963 and a P25-P75 range between USD 112,185 and USD 176,102.",
+      "confidence": "High",
+      "evidence_count": 139,
+      "rationale": "High confidence is supported by a 100% salary disclosure rate across a sample size of 139 postings."
+    },
+    {
+      "claim": "Python and Java are the most requested core skills, each appearing in 15 postings, closely followed by AI with 12 postings.",
+      "confidence": "High",
+      "evidence_count": 42,
+      "rationale": "High confidence applies because the combined posting frequency for these top skills exceeds 30 observations."
     }
   ],
   "recommendations": {
     "suggested_title": "Senior Backend Software Engineer",
-    "salary_band": "USD 126,806 – USD 188,295 / year",
+    "salary_band": "USD 112,185 – USD 176,102 / year",
     "top_skills": [
+      "Python",
       "Java",
-      "Ruby on Rails",
-      "Ruby",
-      "GCP",
-      "Software Engineering",
+      "AI",
+      "React",
+      "TypeScript",
       "C++",
-      "Kubernetes"
+      ".NET"
     ]
   },
   "hiring_outlook": {
     "rating": "Competitive",
-    "reason": "Moderate posting volume with active enterprise hiring makes it a competitive market requiring attractive compensation."
+    "reason": "Active multi-company hiring volume paired with clear salary transparency makes candidate acquisition competitive."
   },
   "run_notes": {
     "clarifying_qa": [
-      "Q: [] | A: 1. Backend Software Engineer (Python/cloud). 2. Focus on Austin, Texas. 3. Senior level, hybrid or on-site."
+      "Questions: ['What specific engineering discipline are you looking for (e.g., Software, Mechanical, Civil)?', 'Which city or metro area in Texas should the role be based in?'] | User answers: 1. Backend Software Engineer (Python/cloud). 2. Focus on Austin, Texas. 3. Senior level, hybrid or on-site."
     ],
-    "postings_analyzed": 52,
-    "retries_used": 0,
+    "postings_analyzed": 139,
+    "retries_used": 1,
     "assumptions_and_caveats": [
-      "Salary metrics are calculated from fully disclosed annual figures in USD.",
-      "Skill frequencies represent mentions within the sampled deduplicated postings."
+      "Analyzed 139 deduped hybrid/on-site postings in Austin, Texas.",
+      "Salary statistics are calculated directly from 100% disclosed annual figures."
     ]
   }
 }

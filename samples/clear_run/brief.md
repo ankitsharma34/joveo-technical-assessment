@@ -1,26 +1,31 @@
-# Talent Market Brief: Data Analyst — Bangalore
+# Talent Market Brief: Senior Data Analyst — Bangalore
 
 ## Executive Summary
-The talent market for Senior Data Analysts in Bangalore shows steady demand with 68 total postings, including 20 added in the last 7 days. Pay transparency is very low at 7.4%, though the available salary data indicates a P25-P75 range of INR 1,100,000 to 1,600,000 per year. Core technical competencies center heavily around SQL, Business Intelligence, and Power BI.
+
+Demand for Senior Data Analysts in Bangalore remains active with 59 total postings, though salary transparency is low at 8.5 percent disclosure. The market centers around technical competencies like SQL, Power BI, and Python, with compensation spanning a P25 to P75 band of INR 1,100,000 to INR 1,600,000 annually.
 
 ## Hiring Outlook
-**Competitive** — Active hiring volumes combined with low salary transparency create a competitive market for top analytical talent.
+
+**Competitive** — Moderate posting volume combined with low salary transparency creates a competitive hiring environment for top analytical talent.
 
 ## Key Market Insights
-- **[High Confidence | 68 postings]** Demand is active with 68 total unique postings analyzed in Bangalore, and 20 posted within the last 7 days. *(Rationale: High confidence based on a robust sample size of 68 postings meeting the threshold of >= 30.)*
-- **[Low Confidence | 7 postings]** Amazon and Eurofins GSC IT DC lead active hiring for this role with multiple openings. *(Rationale: Sufficient evidence mapping top employers across the 68 postings.)*
-- **[Low Confidence | 5 postings]** Salary disclosure is extremely limited, with only 5 out of 68 postings providing compensation details, resulting in a 7.4% disclosure rate. *(Rationale: Evidence count is below 10 and disclosure rate is under 40%, placing this in the Medium confidence category.)*
-- **[Low Confidence | 6 postings]** SQL and Business Intelligence are the most frequently requested core technical skills. *(Rationale: High confidence due to clear concentration of skill frequency metrics across the analyzed dataset.)*
+
+- **[High Confidence | 59 postings]** Demand is steady with 59 total deduplicated postings in the last 30 days, including 18 posted in the last 7 days. *(Rationale: High confidence based on a strong sample size of 59 verified postings covering the 30-day window.)*
+- **[Medium Confidence | 10 postings]** Top hiring employers include Eurofins GSC IT DC, Smiths Detection, Euromonitor, and Stanley Black and Decker. *(Rationale: Assigned Medium confidence per threshold rules (evidence_count=10).)*
+- **[Low Confidence | 5 postings]** Salary disclosure is sparse with only 5 out of 59 postings disclosing compensation, yielding an 8.5 percent disclosure rate. *(Rationale: Low confidence due to a very small salary disclosure sample size well below the 40 percent threshold.)*
+- **[Low Confidence | 8 postings]** SQL is the most demanded technical skill, appearing in 8 postings, followed by Power BI, Python, Artificial Intelligence, Data Modeling, and Data Analysis. *(Rationale: Assigned Low confidence per threshold rules (evidence_count=8).)*
 
 ## Recommendations for Job Description
+
 - **Suggested Job Title:** Senior Data Analyst
 - **Target Salary Band:** INR 1,100,000 – 1,600,000 / year
-- **Top Skills to Lead With:** `SQL`, `Business Intelligence`, `Power BI`, `Python`, `Databricks`, `Artificial Intelligence`
+- **Top Skills to Lead With:** `SQL`, `Power BI`, `Python`, `Artificial Intelligence`, `Data Modeling`, `Data Analysis`, `Databricks`
 
 ## Run Notes & Evidence Audit
-- **Postings Analyzed:** 68
+
+- **Postings Analyzed:** 59
 - **Search Retries Used:** 0
 - **Clarifying Q&A:** None required (initial request was clear).
 - **Assumptions & Caveats:**
-  - Salary band is derived from a limited disclosure subset of 5 postings and should be used as a directional guideline.
-  - Skill frequencies represent explicit mentions in the analyzed job descriptions.
+  - Salary band is derived from a limited sample of 5 disclosure-active postings.
+  - Skill frequencies represent the share of mentions within the analyzed dataset.

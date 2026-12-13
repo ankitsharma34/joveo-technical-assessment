@@ -1,31 +1,31 @@
 {
-  "role": "Data Analyst",
+  "role": "Senior Data Analyst",
   "location": "Bangalore",
-  "summary": "The talent market for Senior Data Analysts in Bangalore shows steady demand with 68 total postings, including 20 added in the last 7 days. Pay transparency is very low at 7.4%, though the available salary data indicates a P25-P75 range of INR 1,100,000 to 1,600,000 per year. Core technical competencies center heavily around SQL, Business Intelligence, and Power BI.",
+  "summary": "Demand for Senior Data Analysts in Bangalore remains active with 59 total postings, though salary transparency is low at 8.5 percent disclosure. The market centers around technical competencies like SQL, Power BI, and Python, with compensation spanning a P25 to P75 band of INR 1,100,000 to INR 1,600,000 annually.",
   "insights": [
     {
-      "claim": "Demand is active with 68 total unique postings analyzed in Bangalore, and 20 posted within the last 7 days.",
+      "claim": "Demand is steady with 59 total deduplicated postings in the last 30 days, including 18 posted in the last 7 days.",
       "confidence": "High",
-      "evidence_count": 68,
-      "rationale": "High confidence based on a robust sample size of 68 postings meeting the threshold of >= 30."
+      "evidence_count": 59,
+      "rationale": "High confidence based on a strong sample size of 59 verified postings covering the 30-day window."
     },
     {
-      "claim": "Amazon and Eurofins GSC IT DC lead active hiring for this role with multiple openings.",
-      "confidence": "Low",
-      "evidence_count": 7,
-      "rationale": "Sufficient evidence mapping top employers across the 68 postings."
+      "claim": "Top hiring employers include Eurofins GSC IT DC, Smiths Detection, Euromonitor, and Stanley Black and Decker.",
+      "confidence": "Medium",
+      "evidence_count": 10,
+      "rationale": "Assigned Medium confidence per threshold rules (evidence_count=10)."
     },
     {
-      "claim": "Salary disclosure is extremely limited, with only 5 out of 68 postings providing compensation details, resulting in a 7.4% disclosure rate.",
+      "claim": "Salary disclosure is sparse with only 5 out of 59 postings disclosing compensation, yielding an 8.5 percent disclosure rate.",
       "confidence": "Low",
       "evidence_count": 5,
-      "rationale": "Evidence count is below 10 and disclosure rate is under 40%, placing this in the Medium confidence category."
+      "rationale": "Low confidence due to a very small salary disclosure sample size well below the 40 percent threshold."
     },
     {
-      "claim": "SQL and Business Intelligence are the most frequently requested core technical skills.",
+      "claim": "SQL is the most demanded technical skill, appearing in 8 postings, followed by Power BI, Python, Artificial Intelligence, Data Modeling, and Data Analysis.",
       "confidence": "Low",
-      "evidence_count": 6,
-      "rationale": "High confidence due to clear concentration of skill frequency metrics across the analyzed dataset."
+      "evidence_count": 8,
+      "rationale": "Assigned Low confidence per threshold rules (evidence_count=8)."
     }
   ],
   "recommendations": {
@@ -33,24 +33,25 @@
     "salary_band": "INR 1,100,000 – 1,600,000 / year",
     "top_skills": [
       "SQL",
-      "Business Intelligence",
       "Power BI",
       "Python",
-      "Databricks",
-      "Artificial Intelligence"
+      "Artificial Intelligence",
+      "Data Modeling",
+      "Data Analysis",
+      "Databricks"
     ]
   },
   "hiring_outlook": {
     "rating": "Competitive",
-    "reason": "Active hiring volumes combined with low salary transparency create a competitive market for top analytical talent."
+    "reason": "Moderate posting volume combined with low salary transparency creates a competitive hiring environment for top analytical talent."
   },
   "run_notes": {
     "clarifying_qa": [],
-    "postings_analyzed": 68,
+    "postings_analyzed": 59,
     "retries_used": 0,
     "assumptions_and_caveats": [
-      "Salary band is derived from a limited disclosure subset of 5 postings and should be used as a directional guideline.",
-      "Skill frequencies represent explicit mentions in the analyzed job descriptions."
+      "Salary band is derived from a limited sample of 5 disclosure-active postings.",
+      "Skill frequencies represent the share of mentions within the analyzed dataset."
     ]
   }
 }

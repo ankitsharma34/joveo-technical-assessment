@@ -16,7 +16,6 @@ def get_llm(temperature: float = 0.0) -> BaseChatModel:
         return ChatGoogleGenerativeAI(
             model=settings.llm_model,
             google_api_key=settings.gemini_api_key,
-            temperature=temperature,
         )
 
     if provider == "openai":

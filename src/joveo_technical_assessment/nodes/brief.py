@@ -24,16 +24,16 @@ Synthesize ONLY the verified metrics provided—never invent numbers, employers,
 Strict Rules:
 1. `summary`: 2-3 crisp sentences summarizing demand, pay transparency/range, and core skills for the role and location.
 2. `insights`: 3 to 5 specific findings covering demand/recency, top hiring employers, compensation, and top skills.
-   - Set `evidence_count` to the exact integer number of postings behind each insight.
-   - Apply these exact `confidence` thresholds:
-     * "High": evidence_count >= 30 AND the underlying metric has strong coverage (e.g., >= 40% salary disclosure for pay claims, or clear skill frequency).
-     * "Medium": evidence_count is between 10 and 29, OR evidence_count >= 30 with partial/low salary disclosure (< 40%).
-     * "Low": evidence_count < 10, OR 0 postings disclosed salary for a pay insight.
-   - Explain the threshold and data coverage in `rationale`.
+  - Set `evidence_count` to the exact integer number of postings behind each insight.
+  - Apply these exact `confidence` thresholds:
+    - "High": evidence_count >= 30 AND the underlying metric has strong coverage (e.g., >= 40% salary disclosure for pay claims, or clear skill frequency).
+    - "Medium": evidence_count is between 10 and 29, OR evidence_count >= 30 with partial/low salary disclosure (< 40%).
+    - "Low": evidence_count < 10, OR 0 postings disclosed salary for a pay insight.
+  - Explain the threshold and data coverage in `rationale`.
 3. `recommendations`:
-   - `suggested_title`: Market-aligned title based on observed postings.
-   - `salary_band`: Recommended annual band in the target currency (e.g., "INR 1,200,000 – 1,800,000 / year" using P25–P75), or state clearly if disclosure is insufficient.
-   - `top_skills`: Top 5–7 canonical skills from `skill_summary`.
+  - `suggested_title`: Market-aligned title based on observed postings.
+  - `salary_band`: Recommended annual band in the target currency (e.g., "INR 1,200,000 – 1,800,000 / year" using P25–P75), or state clearly if disclosure is insufficient.
+  - `top_skills`: Top 5–7 canonical skills from `skill_summary`.
 4. `hiring_outlook`: Choose exactly ONE of "Favourable", "Competitive", or "Hard to fill" with a single-line `reason`.
 5. `run_notes`: Include `postings_analyzed`, `retries_used`, any `clarifying_qa`, and transparent `assumptions_and_caveats`."""
 
@@ -54,7 +54,7 @@ def _invoke_brief_with_retry(prompt: str) -> MarketBrief:
 
 
 def _enforce_confidence_thresholds(brief: MarketBrief) -> MarketBrief:
-    """Deterministically clamp confidence tags if the LLM drifts from threshold rules."""
+    """Deterministically clamp confidence tags and keep rationale aligned."""
     for insight in brief.insights:
         expected: Literal["High", "Medium", "Low"]
         if insight.evidence_count < 10:
@@ -63,11 +63,19 @@ def _enforce_confidence_thresholds(brief: MarketBrief) -> MarketBrief:
             expected = "Medium"
         else:
             expected = "High" if insight.confidence == "High" else "Medium"
-        insight.confidence = expected
+
+        if insight.confidence != expected:
+            insight.confidence = expected
+            insight.rationale = (
+                f"Assigned {expected} confidence per threshold rules "
+                f"(evidence_count={insight.evidence_count})."
+            )
     return brief
 
 
-def _build_fallback_brief(state: ScoutState, error_reason: str) -> MarketBrief:
+def _build_fallback_brief(
+    state: ScoutState, error_reason: str, clarifying_qa: list[str]
+) -> MarketBrief:
     """Deterministic fallback brief if LLM structured output fails after retries."""
     role = state.get("role") or "Target Role"
     location = state.get("location") or "Target Location"
@@ -117,7 +125,7 @@ def _build_fallback_brief(state: ScoutState, error_reason: str) -> MarketBrief:
             reason="Active market demand requires competitive compensation and clear skill positioning.",
         ),
         run_notes=RunNotes(
-            clarifying_qa=[state["clarifying_answers"]] if state.get("clarifying_answers") else [],
+            clarifying_qa=clarifying_qa,
             postings_analyzed=total,
             retries_used=state.get("retry_count", 0),
             assumptions_and_caveats=[f"Fallback brief generated due to LLM output error: {error_reason}"],
@@ -132,11 +140,8 @@ def generate_brief_node(state: ScoutState) -> dict:
     comp = state.get("compensation_stats") or {}
     skills = state.get("skill_summary") or []
     retries = state.get("retry_count", 0)
-    clarifying_qa = (
-        [f"Q: {state.get('clarifying_questions')} | A: {state.get('clarifying_answers')}"]
-        if state.get("clarifying_answers")
-        else []
-    )
+    prior_notes = state.get("run_notes") or []
+    clarifying_qa = [n for n in prior_notes if n.startswith("Questions:")]
 
     payload = {
         "role": state.get("role"),
@@ -150,7 +155,7 @@ def generate_brief_node(state: ScoutState) -> dict:
         "postings_analyzed": len(postings),
         "retries_used": retries,
         "clarifying_qa": clarifying_qa,
-        "prior_run_notes": state.get("run_notes") or [],
+        "prior_run_notes": prior_notes,
     }
 
     try:
@@ -158,9 +163,10 @@ def generate_brief_node(state: ScoutState) -> dict:
         brief = _enforce_confidence_thresholds(brief)
         brief.run_notes.postings_analyzed = len(postings)
         brief.run_notes.retries_used = retries
+        brief.run_notes.clarifying_qa = clarifying_qa
     except Exception as exc:
         logger.warning("Structured brief generation failed after retries; using fallback: %s", exc)
-        brief = _build_fallback_brief(state, type(exc).__name__)
+        brief = _build_fallback_brief(state, type(exc).__name__, clarifying_qa)
 
     markdown_output = brief_to_markdown(brief)
 
