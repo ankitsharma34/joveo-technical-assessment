@@ -1,0 +1,59 @@
+{
+  "role": "Backend Software Engineer",
+  "location": "Austin, Texas",
+  "summary": "The market for Senior Backend Software Engineers in Austin, Texas shows strong demand with 52 active postings, backed by a 100% salary disclosure rate. Compensation aligns around a competitive P25-P75 band of USD 126,806 to USD 188,295 per year, with core technical requirements emphasizing Java, Ruby, and cloud technologies like GCP.",
+  "insights": [
+    {
+      "claim": "Strong market activity with 52 total deduped postings in the last 30 days, including 23 posted in the last 7 days.",
+      "confidence": "High",
+      "evidence_count": 52,
+      "rationale": "High confidence assigned due to a robust sample size exceeding 30 postings capturing recent market momentum."
+    },
+    {
+      "claim": "Top hiring employers in this market include Elastic, Emerson, Oracle Corporation, Charles Schwab, and IBM.",
+      "confidence": "Medium",
+      "evidence_count": 15,
+      "rationale": "High confidence based on clear identification of enterprise employers actively leading recruitment volume."
+    },
+    {
+      "claim": "Full pay transparency exists in the analyzed dataset, showing a median salary of USD 159,223 with a P25 of USD 126,806 and P75 of USD 188,295.",
+      "confidence": "High",
+      "evidence_count": 52,
+      "rationale": "High confidence given the 100% salary disclosure rate across all 52 analyzed postings."
+    },
+    {
+      "claim": "Java, Ruby on Rails, Ruby, GCP, and Software Engineering are among the top required technical skills.",
+      "confidence": "Medium",
+      "evidence_count": 52,
+      "rationale": "Medium confidence as individual skill frequencies reflect a fragmented technology stack across postings despite the strong overall sample size."
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Senior Backend Software Engineer",
+    "salary_band": "USD 126,806 – USD 188,295 / year",
+    "top_skills": [
+      "Java",
+      "Ruby on Rails",
+      "Ruby",
+      "GCP",
+      "Software Engineering",
+      "C++",
+      "Kubernetes"
+    ]
+  },
+  "hiring_outlook": {
+    "rating": "Competitive",
+    "reason": "Moderate posting volume with active enterprise hiring makes it a competitive market requiring attractive compensation."
+  },
+  "run_notes": {
+    "clarifying_qa": [
+      "Q: [] | A: 1. Backend Software Engineer (Python/cloud). 2. Focus on Austin, Texas. 3. Senior level, hybrid or on-site."
+    ],
+    "postings_analyzed": 52,
+    "retries_used": 0,
+    "assumptions_and_caveats": [
+      "Salary metrics are calculated from fully disclosed annual figures in USD.",
+      "Skill frequencies represent mentions within the sampled deduplicated postings."
+    ]
+  }
+}
